@@ -1,0 +1,888 @@
+{
+  "dataset_info": {
+    "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集",
+    "total_images": 12,
+    "total_folders": 2,
+    "processing_time": 0.06482100486755371,
+    "analysis_timestamp": "2025-08-13T09:55:40.075880"
+  },
+  "overall_statistics": {
+    "disaster_detected": 10,
+    "normal_scenarios": 2,
+    "avg_credibility": 0.88
+  },
+  "folder_statistics": {
+    "1": {
+      "total_images": 6,
+      "disaster_detected": 6,
+      "normal_scenarios": 0,
+      "avg_credibility": 0.8966666666666666,
+      "disaster_types": {
+        "flood": 2,
+        "earthquake": 2,
+        "landslide": 2
+      },
+      "results": [
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_19_18.png",
+            "filename": "1_19_18.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2217149
+          },
+          "content_description": "住宅区发生洪水，水位较高，车辆被淹没",
+          "analysis_result": {
+            "disaster_probability": 0.78,
+            "data_credibility": 0.88,
+            "disaster_type": "flood",
+            "disaster_level": 3,
+            "affected_area_km2": 18.3,
+            "warning_level": "orange",
+            "evidence_sources": [
+              "Water level indicators",
+              "Satellite water detection",
+              "Weather station data"
+            ],
+            "analysis_timestamp": "2025-08-13T09:55:40.065278",
+            "image_features": {
+              "water_coverage_percentage": 65,
+              "flood_depth_estimated": "2.5 meters",
+              "submerged_buildings": 45,
+              "evacuation_routes_status": "compromised"
+            }
+          },
+          "timestamp": "2025-08-13T09:55:40.065278"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_19_8.png",
+            "filename": "1_19_8.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2133876
+          },
+          "content_description": "城市建筑物倒塌，道路出现裂缝，可见大量灰尘和碎石",
+          "analysis_result": {
+            "disaster_probability": 0.85,
+            "data_credibility": 0.92,
+            "disaster_type": "earthquake",
+            "disaster_level": 4,
+            "affected_area_km2": 25.6,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Structural damage visible",
+              "High resolution satellite imagery",
+              "Ground motion sensors"
+            ],
+            "analysis_timestamp": "2025-08-13T09:55:40.066270",
+            "image_features": {
+              "structural_damage_detected": true,
+              "debris_density": 0.75,
+              "building_collapse_count": 12,
+              "road_crack_severity": "high"
+            }
+          },
+          "timestamp": "2025-08-13T09:55:40.066270"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_17.png",
+            "filename": "1_20_17.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2185129
+          },
+          "content_description": "山体滑坡，土石流冲击道路和建筑物",
+          "analysis_result": {
+            "disaster_probability": 0.82,
+            "data_credibility": 0.89,
+            "disaster_type": "landslide",
+            "disaster_level": 4,
+            "affected_area_km2": 15.2,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Geological survey data",
+              "Slope stability analysis",
+              "Rainfall monitoring"
+            ],
+            "analysis_timestamp": "2025-08-13T09:55:40.066270",
+            "image_features": {
+              "slope_instability": true,
+              "debris_flow_volume": "50000 cubic meters",
+              "blocked_roads": 8,
+              "affected_buildings": 23
+            }
+          },
+          "timestamp": "2025-08-13T09:55:40.066270"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_18.png",
+            "filename": "1_20_18.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2244640
+          },
+          "content_description": "城市建筑物倒塌，道路出现裂缝，可见大量灰尘和碎石",
+          "analysis_result": {
+            "disaster_probability": 0.85,
+            "data_credibility": 0.92,
+            "disaster_type": "earthquake",
+            "disaster_level": 4,
+            "affected_area_km2": 25.6,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Structural damage visible",
+              "High resolution satellite imagery",
+              "Ground motion sensors"
+            ],
+            "analysis_timestamp": "2025-08-13T09:55:40.067269",
+            "image_features": {
+              "structural_damage_detected": true,
+              "debris_density": 0.75,
+              "building_collapse_count": 12,
+              "road_crack_severity": "high"
+            }
+          },
+          "timestamp": "2025-08-13T09:55:40.067269"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_19.png",
+            "filename": "1_20_19.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2340417
+          },
+          "content_description": "山体滑坡，土石流冲击道路和建筑物",
+          "analysis_result": {
+            "disaster_probability": 0.82,
+            "data_credibility": 0.89,
+            "disaster_type": "landslide",
+            "disaster_level": 4,
+            "affected_area_km2": 15.2,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Geological survey data",
+              "Slope stability analysis",
+              "Rainfall monitoring"
+            ],
+            "analysis_timestamp": "2025-08-13T09:55:40.067269",
+            "image_features": {
+              "slope_instability": true,
+              "debris_flow_volume": "50000 cubic meters",
+              "blocked_roads": 8,
+              "affected_buildings": 23
+            }
+          },
+          "timestamp": "2025-08-13T09:55:40.067269"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_20.png",
+            "filename": "1_20_20.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2310756
+          },
+          "content_description": "住宅区发生洪水，水位较高，车辆被淹没",
+          "analysis_result": {
+            "disaster_probability": 0.78,
+            "data_credibility": 0.88,
+            "disaster_type": "flood",
+            "disaster_level": 3,
+            "affected_area_km2": 18.3,
+            "warning_level": "orange",
+            "evidence_sources": [
+              "Water level indicators",
+              "Satellite water detection",
+              "Weather station data"
+            ],
+            "analysis_timestamp": "2025-08-13T09:55:40.068269",
+            "image_features": {
+              "water_coverage_percentage": 65,
+              "flood_depth_estimated": "2.5 meters",
+              "submerged_buildings": 45,
+              "evacuation_routes_status": "compromised"
+            }
+          },
+          "timestamp": "2025-08-13T09:55:40.068269"
+        }
+      ]
+    },
+    "2": {
+      "total_images": 6,
+      "disaster_detected": 4,
+      "normal_scenarios": 2,
+      "avg_credibility": 0.8633333333333333,
+      "disaster_types": {
+        "fire": 2,
+        "unknown": 2,
+        "landslide": 2
+      },
+      "results": [
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_17.png",
+            "filename": "1_11_17.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2133435
+          },
+          "content_description": "正常的森林景观，植被茂盛，无火灾迹象",
+          "analysis_result": {
+            "disaster_probability": 0.91,
+            "data_credibility": 0.95,
+            "disaster_type": "fire",
+            "disaster_level": 5,
+            "affected_area_km2": 42.7,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Thermal imaging detection",
+              "Smoke plume analysis",
+              "Fire department reports"
+            ],
+            "analysis_timestamp": "2025-08-13T09:55:40.068269",
+            "image_features": {
+              "fire_intensity": "extreme",
+              "smoke_coverage_km2": 85.2,
+              "burned_area_percentage": 78,
+              "wind_speed_factor": "high_risk"
+            }
+          },
+          "timestamp": "2025-08-13T09:55:40.068269"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_18.png",
+            "filename": "1_11_18.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2086062
+          },
+          "content_description": "正常的城市街道，交通有序，建筑物完好",
+          "analysis_result": {
+            "disaster_probability": 0.45,
+            "data_credibility": 0.75,
+            "disaster_type": "unknown",
+            "disaster_level": 2,
+            "affected_area_km2": 8.5,
+            "warning_level": "yellow",
+            "evidence_sources": [
+              "Satellite imagery",
+              "Weather monitoring"
+            ],
+            "analysis_timestamp": "2025-08-13T09:55:40.069269",
+            "image_features": {
+              "risk_indicators": [
+                "weather_anomaly",
+                "infrastructure_stress"
+              ],
+              "monitoring_required": true
+            }
+          },
+          "timestamp": "2025-08-13T09:55:40.069269"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_19.png",
+            "filename": "1_11_19.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2152225
+          },
+          "content_description": "森林火灾蔓延，浓烟滚滚，火势猛烈",
+          "analysis_result": {
+            "disaster_probability": 0.91,
+            "data_credibility": 0.95,
+            "disaster_type": "fire",
+            "disaster_level": 5,
+            "affected_area_km2": 42.7,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Thermal imaging detection",
+              "Smoke plume analysis",
+              "Fire department reports"
+            ],
+            "analysis_timestamp": "2025-08-13T09:55:40.069876",
+            "image_features": {
+              "fire_intensity": "extreme",
+              "smoke_coverage_km2": 85.2,
+              "burned_area_percentage": 78,
+              "wind_speed_factor": "high_risk"
+            }
+          },
+          "timestamp": "2025-08-13T09:55:40.069876"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_20.png",
+            "filename": "1_11_20.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2130105
+          },
+          "content_description": "山体滑坡，土石流冲击道路和建筑物",
+          "analysis_result": {
+            "disaster_probability": 0.82,
+            "data_credibility": 0.89,
+            "disaster_type": "landslide",
+            "disaster_level": 4,
+            "affected_area_km2": 15.2,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Geological survey data",
+              "Slope stability analysis",
+              "Rainfall monitoring"
+            ],
+            "analysis_timestamp": "2025-08-13T09:55:40.069876",
+            "image_features": {
+              "slope_instability": true,
+              "debris_flow_volume": "50000 cubic meters",
+              "blocked_roads": 8,
+              "affected_buildings": 23
+            }
+          },
+          "timestamp": "2025-08-13T09:55:40.069876"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_21.png",
+            "filename": "1_11_21.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2107184
+          },
+          "content_description": "稳定的山区地形，无滑坡风险",
+          "analysis_result": {
+            "disaster_probability": 0.82,
+            "data_credibility": 0.89,
+            "disaster_type": "landslide",
+            "disaster_level": 4,
+            "affected_area_km2": 15.2,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Geological survey data",
+              "Slope stability analysis",
+              "Rainfall monitoring"
+            ],
+            "analysis_timestamp": "2025-08-13T09:55:40.069876",
+            "image_features": {
+              "slope_instability": true,
+              "debris_flow_volume": "50000 cubic meters",
+              "blocked_roads": 8,
+              "affected_buildings": 23
+            }
+          },
+          "timestamp": "2025-08-13T09:55:40.070881"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_22.png",
+            "filename": "1_11_22.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2062935
+          },
+          "content_description": "平静的住宅区，绿化良好，无异常情况",
+          "analysis_result": {
+            "disaster_probability": 0.45,
+            "data_credibility": 0.75,
+            "disaster_type": "unknown",
+            "disaster_level": 2,
+            "affected_area_km2": 8.5,
+            "warning_level": "yellow",
+            "evidence_sources": [
+              "Satellite imagery",
+              "Weather monitoring"
+            ],
+            "analysis_timestamp": "2025-08-13T09:55:40.070881",
+            "image_features": {
+              "risk_indicators": [
+                "weather_anomaly",
+                "infrastructure_stress"
+              ],
+              "monitoring_required": true
+            }
+          },
+          "timestamp": "2025-08-13T09:55:40.070881"
+        }
+      ]
+    }
+  },
+  "detailed_results_by_folder": {
+    "1": [
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_19_18.png",
+          "filename": "1_19_18.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2217149
+        },
+        "content_description": "住宅区发生洪水，水位较高，车辆被淹没",
+        "analysis_result": {
+          "disaster_probability": 0.78,
+          "data_credibility": 0.88,
+          "disaster_type": "flood",
+          "disaster_level": 3,
+          "affected_area_km2": 18.3,
+          "warning_level": "orange",
+          "evidence_sources": [
+            "Water level indicators",
+            "Satellite water detection",
+            "Weather station data"
+          ],
+          "analysis_timestamp": "2025-08-13T09:55:40.065278",
+          "image_features": {
+            "water_coverage_percentage": 65,
+            "flood_depth_estimated": "2.5 meters",
+            "submerged_buildings": 45,
+            "evacuation_routes_status": "compromised"
+          }
+        },
+        "timestamp": "2025-08-13T09:55:40.065278"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_19_8.png",
+          "filename": "1_19_8.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2133876
+        },
+        "content_description": "城市建筑物倒塌，道路出现裂缝，可见大量灰尘和碎石",
+        "analysis_result": {
+          "disaster_probability": 0.85,
+          "data_credibility": 0.92,
+          "disaster_type": "earthquake",
+          "disaster_level": 4,
+          "affected_area_km2": 25.6,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Structural damage visible",
+            "High resolution satellite imagery",
+            "Ground motion sensors"
+          ],
+          "analysis_timestamp": "2025-08-13T09:55:40.066270",
+          "image_features": {
+            "structural_damage_detected": true,
+            "debris_density": 0.75,
+            "building_collapse_count": 12,
+            "road_crack_severity": "high"
+          }
+        },
+        "timestamp": "2025-08-13T09:55:40.066270"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_17.png",
+          "filename": "1_20_17.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2185129
+        },
+        "content_description": "山体滑坡，土石流冲击道路和建筑物",
+        "analysis_result": {
+          "disaster_probability": 0.82,
+          "data_credibility": 0.89,
+          "disaster_type": "landslide",
+          "disaster_level": 4,
+          "affected_area_km2": 15.2,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Geological survey data",
+            "Slope stability analysis",
+            "Rainfall monitoring"
+          ],
+          "analysis_timestamp": "2025-08-13T09:55:40.066270",
+          "image_features": {
+            "slope_instability": true,
+            "debris_flow_volume": "50000 cubic meters",
+            "blocked_roads": 8,
+            "affected_buildings": 23
+          }
+        },
+        "timestamp": "2025-08-13T09:55:40.066270"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_18.png",
+          "filename": "1_20_18.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2244640
+        },
+        "content_description": "城市建筑物倒塌，道路出现裂缝，可见大量灰尘和碎石",
+        "analysis_result": {
+          "disaster_probability": 0.85,
+          "data_credibility": 0.92,
+          "disaster_type": "earthquake",
+          "disaster_level": 4,
+          "affected_area_km2": 25.6,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Structural damage visible",
+            "High resolution satellite imagery",
+            "Ground motion sensors"
+          ],
+          "analysis_timestamp": "2025-08-13T09:55:40.067269",
+          "image_features": {
+            "structural_damage_detected": true,
+            "debris_density": 0.75,
+            "building_collapse_count": 12,
+            "road_crack_severity": "high"
+          }
+        },
+        "timestamp": "2025-08-13T09:55:40.067269"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_19.png",
+          "filename": "1_20_19.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2340417
+        },
+        "content_description": "山体滑坡，土石流冲击道路和建筑物",
+        "analysis_result": {
+          "disaster_probability": 0.82,
+          "data_credibility": 0.89,
+          "disaster_type": "landslide",
+          "disaster_level": 4,
+          "affected_area_km2": 15.2,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Geological survey data",
+            "Slope stability analysis",
+            "Rainfall monitoring"
+          ],
+          "analysis_timestamp": "2025-08-13T09:55:40.067269",
+          "image_features": {
+            "slope_instability": true,
+            "debris_flow_volume": "50000 cubic meters",
+            "blocked_roads": 8,
+            "affected_buildings": 23
+          }
+        },
+        "timestamp": "2025-08-13T09:55:40.067269"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_20.png",
+          "filename": "1_20_20.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2310756
+        },
+        "content_description": "住宅区发生洪水，水位较高，车辆被淹没",
+        "analysis_result": {
+          "disaster_probability": 0.78,
+          "data_credibility": 0.88,
+          "disaster_type": "flood",
+          "disaster_level": 3,
+          "affected_area_km2": 18.3,
+          "warning_level": "orange",
+          "evidence_sources": [
+            "Water level indicators",
+            "Satellite water detection",
+            "Weather station data"
+          ],
+          "analysis_timestamp": "2025-08-13T09:55:40.068269",
+          "image_features": {
+            "water_coverage_percentage": 65,
+            "flood_depth_estimated": "2.5 meters",
+            "submerged_buildings": 45,
+            "evacuation_routes_status": "compromised"
+          }
+        },
+        "timestamp": "2025-08-13T09:55:40.068269"
+      }
+    ],
+    "2": [
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_17.png",
+          "filename": "1_11_17.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2133435
+        },
+        "content_description": "正常的森林景观，植被茂盛，无火灾迹象",
+        "analysis_result": {
+          "disaster_probability": 0.91,
+          "data_credibility": 0.95,
+          "disaster_type": "fire",
+          "disaster_level": 5,
+          "affected_area_km2": 42.7,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Thermal imaging detection",
+            "Smoke plume analysis",
+            "Fire department reports"
+          ],
+          "analysis_timestamp": "2025-08-13T09:55:40.068269",
+          "image_features": {
+            "fire_intensity": "extreme",
+            "smoke_coverage_km2": 85.2,
+            "burned_area_percentage": 78,
+            "wind_speed_factor": "high_risk"
+          }
+        },
+        "timestamp": "2025-08-13T09:55:40.068269"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_18.png",
+          "filename": "1_11_18.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2086062
+        },
+        "content_description": "正常的城市街道，交通有序，建筑物完好",
+        "analysis_result": {
+          "disaster_probability": 0.45,
+          "data_credibility": 0.75,
+          "disaster_type": "unknown",
+          "disaster_level": 2,
+          "affected_area_km2": 8.5,
+          "warning_level": "yellow",
+          "evidence_sources": [
+            "Satellite imagery",
+            "Weather monitoring"
+          ],
+          "analysis_timestamp": "2025-08-13T09:55:40.069269",
+          "image_features": {
+            "risk_indicators": [
+              "weather_anomaly",
+              "infrastructure_stress"
+            ],
+            "monitoring_required": true
+          }
+        },
+        "timestamp": "2025-08-13T09:55:40.069269"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_19.png",
+          "filename": "1_11_19.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2152225
+        },
+        "content_description": "森林火灾蔓延，浓烟滚滚，火势猛烈",
+        "analysis_result": {
+          "disaster_probability": 0.91,
+          "data_credibility": 0.95,
+          "disaster_type": "fire",
+          "disaster_level": 5,
+          "affected_area_km2": 42.7,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Thermal imaging detection",
+            "Smoke plume analysis",
+            "Fire department reports"
+          ],
+          "analysis_timestamp": "2025-08-13T09:55:40.069876",
+          "image_features": {
+            "fire_intensity": "extreme",
+            "smoke_coverage_km2": 85.2,
+            "burned_area_percentage": 78,
+            "wind_speed_factor": "high_risk"
+          }
+        },
+        "timestamp": "2025-08-13T09:55:40.069876"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_20.png",
+          "filename": "1_11_20.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2130105
+        },
+        "content_description": "山体滑坡，土石流冲击道路和建筑物",
+        "analysis_result": {
+          "disaster_probability": 0.82,
+          "data_credibility": 0.89,
+          "disaster_type": "landslide",
+          "disaster_level": 4,
+          "affected_area_km2": 15.2,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Geological survey data",
+            "Slope stability analysis",
+            "Rainfall monitoring"
+          ],
+          "analysis_timestamp": "2025-08-13T09:55:40.069876",
+          "image_features": {
+            "slope_instability": true,
+            "debris_flow_volume": "50000 cubic meters",
+            "blocked_roads": 8,
+            "affected_buildings": 23
+          }
+        },
+        "timestamp": "2025-08-13T09:55:40.069876"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_21.png",
+          "filename": "1_11_21.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2107184
+        },
+        "content_description": "稳定的山区地形，无滑坡风险",
+        "analysis_result": {
+          "disaster_probability": 0.82,
+          "data_credibility": 0.89,
+          "disaster_type": "landslide",
+          "disaster_level": 4,
+          "affected_area_km2": 15.2,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Geological survey data",
+            "Slope stability analysis",
+            "Rainfall monitoring"
+          ],
+          "analysis_timestamp": "2025-08-13T09:55:40.069876",
+          "image_features": {
+            "slope_instability": true,
+            "debris_flow_volume": "50000 cubic meters",
+            "blocked_roads": 8,
+            "affected_buildings": 23
+          }
+        },
+        "timestamp": "2025-08-13T09:55:40.070881"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_22.png",
+          "filename": "1_11_22.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2062935
+        },
+        "content_description": "平静的住宅区，绿化良好，无异常情况",
+        "analysis_result": {
+          "disaster_probability": 0.45,
+          "data_credibility": 0.75,
+          "disaster_type": "unknown",
+          "disaster_level": 2,
+          "affected_area_km2": 8.5,
+          "warning_level": "yellow",
+          "evidence_sources": [
+            "Satellite imagery",
+            "Weather monitoring"
+          ],
+          "analysis_timestamp": "2025-08-13T09:55:40.070881",
+          "image_features": {
+            "risk_indicators": [
+              "weather_anomaly",
+              "infrastructure_stress"
+            ],
+            "monitoring_required": true
+          }
+        },
+        "timestamp": "2025-08-13T09:55:40.070881"
+      }
+    ]
+  }
+}

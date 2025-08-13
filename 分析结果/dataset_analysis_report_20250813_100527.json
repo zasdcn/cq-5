@@ -1,0 +1,932 @@
+{
+  "dataset_info": {
+    "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集",
+    "total_images": 12,
+    "total_folders": 2,
+    "processing_time": 0.033864498138427734,
+    "analysis_timestamp": "2025-08-13T10:05:27.767351"
+  },
+  "overall_statistics": {
+    "disaster_detected": 12,
+    "normal_scenarios": 0,
+    "avg_credibility": 0.9424999999999999
+  },
+  "folder_statistics": {
+    "1": {
+      "total_images": 6,
+      "disaster_detected": 6,
+      "normal_scenarios": 0,
+      "avg_credibility": 0.9499999999999998,
+      "disaster_types": {
+        "earthquake": 2,
+        "fire": 2,
+        "landslide": 2
+      },
+      "results": [
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_19_18.png",
+            "filename": "1_19_18.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2217149
+          },
+          "content_description": "城市建筑物倒塌，道路出现裂缝，可见大量灰尘和碎石",
+          "analysis_result": {
+            "disaster_probability": 0.95,
+            "data_credibility": 0.945,
+            "disaster_type": "earthquake",
+            "disaster_level": 5,
+            "affected_area_km2": 10.0,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Content analysis",
+              "Keyword pattern matching",
+              "Severity assessment"
+            ],
+            "analysis_timestamp": "2025-08-13T10:05:27.753839",
+            "image_features": {
+              "content_analysis": true,
+              "probability_calculated": 0.95,
+              "area_estimated": 10.0,
+              "severity_keywords_found": [
+                "倒塌",
+                "裂缝"
+              ]
+            }
+          },
+          "timestamp": "2025-08-13T10:05:27.753839"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_19_8.png",
+            "filename": "1_19_8.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2133876
+          },
+          "content_description": "森林火灾蔓延，浓烟滚滚，火势猛烈",
+          "analysis_result": {
+            "disaster_probability": 0.85,
+            "data_credibility": 0.965,
+            "disaster_type": "fire",
+            "disaster_level": 4,
+            "affected_area_km2": 20.0,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Content analysis",
+              "Fire intensity assessment",
+              "Scope evaluation"
+            ],
+            "analysis_timestamp": "2025-08-13T10:05:27.753839",
+            "image_features": {
+              "fire_intensity_analysis": true,
+              "calculated_probability": 0.85,
+              "estimated_area": 20.0,
+              "fire_keywords_detected": [
+                "浓烟",
+                "蔓延"
+              ]
+            }
+          },
+          "timestamp": "2025-08-13T10:05:27.753839"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_17.png",
+            "filename": "1_20_17.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2185129
+          },
+          "content_description": "山体滑坡，土石流冲击道路和建筑物",
+          "analysis_result": {
+            "disaster_probability": 0.9,
+            "data_credibility": 0.94,
+            "disaster_type": "landslide",
+            "disaster_level": 4,
+            "affected_area_km2": 15.0,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Content analysis",
+              "Landslide pattern recognition",
+              "Terrain assessment"
+            ],
+            "analysis_timestamp": "2025-08-13T10:05:27.755342",
+            "image_features": {
+              "landslide_analysis": true,
+              "slope_probability": 0.9,
+              "estimated_area": 15.0,
+              "landslide_indicators": [
+                "土石流"
+              ]
+            }
+          },
+          "timestamp": "2025-08-13T10:05:27.755342"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_18.png",
+            "filename": "1_20_18.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2244640
+          },
+          "content_description": "城市建筑物倒塌，道路出现裂缝，可见大量灰尘和碎石",
+          "analysis_result": {
+            "disaster_probability": 0.95,
+            "data_credibility": 0.945,
+            "disaster_type": "earthquake",
+            "disaster_level": 5,
+            "affected_area_km2": 10.0,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Content analysis",
+              "Keyword pattern matching",
+              "Severity assessment"
+            ],
+            "analysis_timestamp": "2025-08-13T10:05:27.755342",
+            "image_features": {
+              "content_analysis": true,
+              "probability_calculated": 0.95,
+              "area_estimated": 10.0,
+              "severity_keywords_found": [
+                "倒塌",
+                "裂缝"
+              ]
+            }
+          },
+          "timestamp": "2025-08-13T10:05:27.755342"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_19.png",
+            "filename": "1_20_19.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2340417
+          },
+          "content_description": "山体滑坡，土石流冲击道路和建筑物",
+          "analysis_result": {
+            "disaster_probability": 0.9,
+            "data_credibility": 0.94,
+            "disaster_type": "landslide",
+            "disaster_level": 4,
+            "affected_area_km2": 15.0,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Content analysis",
+              "Landslide pattern recognition",
+              "Terrain assessment"
+            ],
+            "analysis_timestamp": "2025-08-13T10:05:27.756349",
+            "image_features": {
+              "landslide_analysis": true,
+              "slope_probability": 0.9,
+              "estimated_area": 15.0,
+              "landslide_indicators": [
+                "土石流"
+              ]
+            }
+          },
+          "timestamp": "2025-08-13T10:05:27.756349"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_20.png",
+            "filename": "1_20_20.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2310756
+          },
+          "content_description": "森林火灾蔓延，浓烟滚滚，火势猛烈",
+          "analysis_result": {
+            "disaster_probability": 0.85,
+            "data_credibility": 0.965,
+            "disaster_type": "fire",
+            "disaster_level": 4,
+            "affected_area_km2": 20.0,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Content analysis",
+              "Fire intensity assessment",
+              "Scope evaluation"
+            ],
+            "analysis_timestamp": "2025-08-13T10:05:27.757346",
+            "image_features": {
+              "fire_intensity_analysis": true,
+              "calculated_probability": 0.85,
+              "estimated_area": 20.0,
+              "fire_keywords_detected": [
+                "浓烟",
+                "蔓延"
+              ]
+            }
+          },
+          "timestamp": "2025-08-13T10:05:27.757346"
+        }
+      ]
+    },
+    "2": {
+      "total_images": 6,
+      "disaster_detected": 6,
+      "normal_scenarios": 0,
+      "avg_credibility": 0.9349999999999999,
+      "disaster_types": {
+        "landslide": 2,
+        "earthquake": 1,
+        "fire": 3
+      },
+      "results": [
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_17.png",
+            "filename": "1_11_17.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2133435
+          },
+          "content_description": "稳定的山区地形，无滑坡风险",
+          "analysis_result": {
+            "disaster_probability": 0.6,
+            "data_credibility": 0.9099999999999999,
+            "disaster_type": "landslide",
+            "disaster_level": 3,
+            "affected_area_km2": 15.0,
+            "warning_level": "orange",
+            "evidence_sources": [
+              "Content analysis",
+              "Landslide pattern recognition",
+              "Terrain assessment"
+            ],
+            "analysis_timestamp": "2025-08-13T10:05:27.757346",
+            "image_features": {
+              "landslide_analysis": true,
+              "slope_probability": 0.6,
+              "estimated_area": 15.0,
+              "landslide_indicators": []
+            }
+          },
+          "timestamp": "2025-08-13T10:05:27.758346"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_18.png",
+            "filename": "1_11_18.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2086062
+          },
+          "content_description": "稳定的山区地形，无滑坡风险",
+          "analysis_result": {
+            "disaster_probability": 0.6,
+            "data_credibility": 0.9099999999999999,
+            "disaster_type": "landslide",
+            "disaster_level": 3,
+            "affected_area_km2": 15.0,
+            "warning_level": "orange",
+            "evidence_sources": [
+              "Content analysis",
+              "Landslide pattern recognition",
+              "Terrain assessment"
+            ],
+            "analysis_timestamp": "2025-08-13T10:05:27.758346",
+            "image_features": {
+              "landslide_analysis": true,
+              "slope_probability": 0.6,
+              "estimated_area": 15.0,
+              "landslide_indicators": []
+            }
+          },
+          "timestamp": "2025-08-13T10:05:27.758346"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_19.png",
+            "filename": "1_11_19.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2152225
+          },
+          "content_description": "城市建筑物倒塌，道路出现裂缝，可见大量灰尘和碎石",
+          "analysis_result": {
+            "disaster_probability": 0.95,
+            "data_credibility": 0.945,
+            "disaster_type": "earthquake",
+            "disaster_level": 5,
+            "affected_area_km2": 10.0,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Content analysis",
+              "Keyword pattern matching",
+              "Severity assessment"
+            ],
+            "analysis_timestamp": "2025-08-13T10:05:27.758346",
+            "image_features": {
+              "content_analysis": true,
+              "probability_calculated": 0.95,
+              "area_estimated": 10.0,
+              "severity_keywords_found": [
+                "倒塌",
+                "裂缝"
+              ]
+            }
+          },
+          "timestamp": "2025-08-13T10:05:27.758346"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_20.png",
+            "filename": "1_11_20.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2130105
+          },
+          "content_description": "森林火灾蔓延，浓烟滚滚，火势猛烈",
+          "analysis_result": {
+            "disaster_probability": 0.85,
+            "data_credibility": 0.965,
+            "disaster_type": "fire",
+            "disaster_level": 4,
+            "affected_area_km2": 20.0,
+            "warning_level": "red",
+            "evidence_sources": [
+              "Content analysis",
+              "Fire intensity assessment",
+              "Scope evaluation"
+            ],
+            "analysis_timestamp": "2025-08-13T10:05:27.759345",
+            "image_features": {
+              "fire_intensity_analysis": true,
+              "calculated_probability": 0.85,
+              "estimated_area": 20.0,
+              "fire_keywords_detected": [
+                "浓烟",
+                "蔓延"
+              ]
+            }
+          },
+          "timestamp": "2025-08-13T10:05:27.759345"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_21.png",
+            "filename": "1_11_21.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2107184
+          },
+          "content_description": "正常的森林景观，植被茂盛，无火灾迹象",
+          "analysis_result": {
+            "disaster_probability": 0.6,
+            "data_credibility": 0.94,
+            "disaster_type": "fire",
+            "disaster_level": 3,
+            "affected_area_km2": 20.0,
+            "warning_level": "orange",
+            "evidence_sources": [
+              "Content analysis",
+              "Fire intensity assessment",
+              "Scope evaluation"
+            ],
+            "analysis_timestamp": "2025-08-13T10:05:27.759345",
+            "image_features": {
+              "fire_intensity_analysis": true,
+              "calculated_probability": 0.6,
+              "estimated_area": 20.0,
+              "fire_keywords_detected": []
+            }
+          },
+          "timestamp": "2025-08-13T10:05:27.759345"
+        },
+        {
+          "image_info": {
+            "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_22.png",
+            "filename": "1_11_22.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "mode": "RGB",
+            "format": "PNG",
+            "file_size": 2062935
+          },
+          "content_description": "正常的森林景观，植被茂盛，无火灾迹象",
+          "analysis_result": {
+            "disaster_probability": 0.6,
+            "data_credibility": 0.94,
+            "disaster_type": "fire",
+            "disaster_level": 3,
+            "affected_area_km2": 20.0,
+            "warning_level": "orange",
+            "evidence_sources": [
+              "Content analysis",
+              "Fire intensity assessment",
+              "Scope evaluation"
+            ],
+            "analysis_timestamp": "2025-08-13T10:05:27.760345",
+            "image_features": {
+              "fire_intensity_analysis": true,
+              "calculated_probability": 0.6,
+              "estimated_area": 20.0,
+              "fire_keywords_detected": []
+            }
+          },
+          "timestamp": "2025-08-13T10:05:27.760345"
+        }
+      ]
+    }
+  },
+  "detailed_results_by_folder": {
+    "1": [
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_19_18.png",
+          "filename": "1_19_18.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2217149
+        },
+        "content_description": "城市建筑物倒塌，道路出现裂缝，可见大量灰尘和碎石",
+        "analysis_result": {
+          "disaster_probability": 0.95,
+          "data_credibility": 0.945,
+          "disaster_type": "earthquake",
+          "disaster_level": 5,
+          "affected_area_km2": 10.0,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Content analysis",
+            "Keyword pattern matching",
+            "Severity assessment"
+          ],
+          "analysis_timestamp": "2025-08-13T10:05:27.753839",
+          "image_features": {
+            "content_analysis": true,
+            "probability_calculated": 0.95,
+            "area_estimated": 10.0,
+            "severity_keywords_found": [
+              "倒塌",
+              "裂缝"
+            ]
+          }
+        },
+        "timestamp": "2025-08-13T10:05:27.753839"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_19_8.png",
+          "filename": "1_19_8.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2133876
+        },
+        "content_description": "森林火灾蔓延，浓烟滚滚，火势猛烈",
+        "analysis_result": {
+          "disaster_probability": 0.85,
+          "data_credibility": 0.965,
+          "disaster_type": "fire",
+          "disaster_level": 4,
+          "affected_area_km2": 20.0,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Content analysis",
+            "Fire intensity assessment",
+            "Scope evaluation"
+          ],
+          "analysis_timestamp": "2025-08-13T10:05:27.753839",
+          "image_features": {
+            "fire_intensity_analysis": true,
+            "calculated_probability": 0.85,
+            "estimated_area": 20.0,
+            "fire_keywords_detected": [
+              "浓烟",
+              "蔓延"
+            ]
+          }
+        },
+        "timestamp": "2025-08-13T10:05:27.753839"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_17.png",
+          "filename": "1_20_17.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2185129
+        },
+        "content_description": "山体滑坡，土石流冲击道路和建筑物",
+        "analysis_result": {
+          "disaster_probability": 0.9,
+          "data_credibility": 0.94,
+          "disaster_type": "landslide",
+          "disaster_level": 4,
+          "affected_area_km2": 15.0,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Content analysis",
+            "Landslide pattern recognition",
+            "Terrain assessment"
+          ],
+          "analysis_timestamp": "2025-08-13T10:05:27.755342",
+          "image_features": {
+            "landslide_analysis": true,
+            "slope_probability": 0.9,
+            "estimated_area": 15.0,
+            "landslide_indicators": [
+              "土石流"
+            ]
+          }
+        },
+        "timestamp": "2025-08-13T10:05:27.755342"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_18.png",
+          "filename": "1_20_18.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2244640
+        },
+        "content_description": "城市建筑物倒塌，道路出现裂缝，可见大量灰尘和碎石",
+        "analysis_result": {
+          "disaster_probability": 0.95,
+          "data_credibility": 0.945,
+          "disaster_type": "earthquake",
+          "disaster_level": 5,
+          "affected_area_km2": 10.0,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Content analysis",
+            "Keyword pattern matching",
+            "Severity assessment"
+          ],
+          "analysis_timestamp": "2025-08-13T10:05:27.755342",
+          "image_features": {
+            "content_analysis": true,
+            "probability_calculated": 0.95,
+            "area_estimated": 10.0,
+            "severity_keywords_found": [
+              "倒塌",
+              "裂缝"
+            ]
+          }
+        },
+        "timestamp": "2025-08-13T10:05:27.755342"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_19.png",
+          "filename": "1_20_19.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2340417
+        },
+        "content_description": "山体滑坡，土石流冲击道路和建筑物",
+        "analysis_result": {
+          "disaster_probability": 0.9,
+          "data_credibility": 0.94,
+          "disaster_type": "landslide",
+          "disaster_level": 4,
+          "affected_area_km2": 15.0,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Content analysis",
+            "Landslide pattern recognition",
+            "Terrain assessment"
+          ],
+          "analysis_timestamp": "2025-08-13T10:05:27.756349",
+          "image_features": {
+            "landslide_analysis": true,
+            "slope_probability": 0.9,
+            "estimated_area": 15.0,
+            "landslide_indicators": [
+              "土石流"
+            ]
+          }
+        },
+        "timestamp": "2025-08-13T10:05:27.756349"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\1\\1_20_20.png",
+          "filename": "1_20_20.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2310756
+        },
+        "content_description": "森林火灾蔓延，浓烟滚滚，火势猛烈",
+        "analysis_result": {
+          "disaster_probability": 0.85,
+          "data_credibility": 0.965,
+          "disaster_type": "fire",
+          "disaster_level": 4,
+          "affected_area_km2": 20.0,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Content analysis",
+            "Fire intensity assessment",
+            "Scope evaluation"
+          ],
+          "analysis_timestamp": "2025-08-13T10:05:27.757346",
+          "image_features": {
+            "fire_intensity_analysis": true,
+            "calculated_probability": 0.85,
+            "estimated_area": 20.0,
+            "fire_keywords_detected": [
+              "浓烟",
+              "蔓延"
+            ]
+          }
+        },
+        "timestamp": "2025-08-13T10:05:27.757346"
+      }
+    ],
+    "2": [
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_17.png",
+          "filename": "1_11_17.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2133435
+        },
+        "content_description": "稳定的山区地形，无滑坡风险",
+        "analysis_result": {
+          "disaster_probability": 0.6,
+          "data_credibility": 0.9099999999999999,
+          "disaster_type": "landslide",
+          "disaster_level": 3,
+          "affected_area_km2": 15.0,
+          "warning_level": "orange",
+          "evidence_sources": [
+            "Content analysis",
+            "Landslide pattern recognition",
+            "Terrain assessment"
+          ],
+          "analysis_timestamp": "2025-08-13T10:05:27.757346",
+          "image_features": {
+            "landslide_analysis": true,
+            "slope_probability": 0.6,
+            "estimated_area": 15.0,
+            "landslide_indicators": []
+          }
+        },
+        "timestamp": "2025-08-13T10:05:27.758346"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_18.png",
+          "filename": "1_11_18.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2086062
+        },
+        "content_description": "稳定的山区地形，无滑坡风险",
+        "analysis_result": {
+          "disaster_probability": 0.6,
+          "data_credibility": 0.9099999999999999,
+          "disaster_type": "landslide",
+          "disaster_level": 3,
+          "affected_area_km2": 15.0,
+          "warning_level": "orange",
+          "evidence_sources": [
+            "Content analysis",
+            "Landslide pattern recognition",
+            "Terrain assessment"
+          ],
+          "analysis_timestamp": "2025-08-13T10:05:27.758346",
+          "image_features": {
+            "landslide_analysis": true,
+            "slope_probability": 0.6,
+            "estimated_area": 15.0,
+            "landslide_indicators": []
+          }
+        },
+        "timestamp": "2025-08-13T10:05:27.758346"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_19.png",
+          "filename": "1_11_19.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2152225
+        },
+        "content_description": "城市建筑物倒塌，道路出现裂缝，可见大量灰尘和碎石",
+        "analysis_result": {
+          "disaster_probability": 0.95,
+          "data_credibility": 0.945,
+          "disaster_type": "earthquake",
+          "disaster_level": 5,
+          "affected_area_km2": 10.0,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Content analysis",
+            "Keyword pattern matching",
+            "Severity assessment"
+          ],
+          "analysis_timestamp": "2025-08-13T10:05:27.758346",
+          "image_features": {
+            "content_analysis": true,
+            "probability_calculated": 0.95,
+            "area_estimated": 10.0,
+            "severity_keywords_found": [
+              "倒塌",
+              "裂缝"
+            ]
+          }
+        },
+        "timestamp": "2025-08-13T10:05:27.758346"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_20.png",
+          "filename": "1_11_20.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2130105
+        },
+        "content_description": "森林火灾蔓延，浓烟滚滚，火势猛烈",
+        "analysis_result": {
+          "disaster_probability": 0.85,
+          "data_credibility": 0.965,
+          "disaster_type": "fire",
+          "disaster_level": 4,
+          "affected_area_km2": 20.0,
+          "warning_level": "red",
+          "evidence_sources": [
+            "Content analysis",
+            "Fire intensity assessment",
+            "Scope evaluation"
+          ],
+          "analysis_timestamp": "2025-08-13T10:05:27.759345",
+          "image_features": {
+            "fire_intensity_analysis": true,
+            "calculated_probability": 0.85,
+            "estimated_area": 20.0,
+            "fire_keywords_detected": [
+              "浓烟",
+              "蔓延"
+            ]
+          }
+        },
+        "timestamp": "2025-08-13T10:05:27.759345"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_21.png",
+          "filename": "1_11_21.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2107184
+        },
+        "content_description": "正常的森林景观，植被茂盛，无火灾迹象",
+        "analysis_result": {
+          "disaster_probability": 0.6,
+          "data_credibility": 0.94,
+          "disaster_type": "fire",
+          "disaster_level": 3,
+          "affected_area_km2": 20.0,
+          "warning_level": "orange",
+          "evidence_sources": [
+            "Content analysis",
+            "Fire intensity assessment",
+            "Scope evaluation"
+          ],
+          "analysis_timestamp": "2025-08-13T10:05:27.759345",
+          "image_features": {
+            "fire_intensity_analysis": true,
+            "calculated_probability": 0.6,
+            "estimated_area": 20.0,
+            "fire_keywords_detected": []
+          }
+        },
+        "timestamp": "2025-08-13T10:05:27.759345"
+      },
+      {
+        "image_info": {
+          "path": "C:\\Users\\asder\\Desktop\\CQ-05\\数据集\\2\\1_11_22.png",
+          "filename": "1_11_22.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "file_size": 2062935
+        },
+        "content_description": "正常的森林景观，植被茂盛，无火灾迹象",
+        "analysis_result": {
+          "disaster_probability": 0.6,
+          "data_credibility": 0.94,
+          "disaster_type": "fire",
+          "disaster_level": 3,
+          "affected_area_km2": 20.0,
+          "warning_level": "orange",
+          "evidence_sources": [
+            "Content analysis",
+            "Fire intensity assessment",
+            "Scope evaluation"
+          ],
+          "analysis_timestamp": "2025-08-13T10:05:27.760345",
+          "image_features": {
+            "fire_intensity_analysis": true,
+            "calculated_probability": 0.6,
+            "estimated_area": 20.0,
+            "fire_keywords_detected": []
+          }
+        },
+        "timestamp": "2025-08-13T10:05:27.760345"
+      }
+    ]
+  }
+}
