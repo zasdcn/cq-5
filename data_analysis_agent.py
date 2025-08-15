@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-æ•°æ®åˆ†ææ™ºèƒ½ä½“
-åŸºäºçœŸå®å›¾ç‰‡å†…å®¹çš„ç¾å®³åˆ†ææ™ºèƒ½ä½“
+Data Analysis Agent
+Disaster analysis agent based on real image content
 """
 
 import os
@@ -10,17 +10,292 @@ import json
 import time
 from datetime import datetime
 from typing import List, Dict, Any, Tuple, Optional
-import numpy as np
-from PIL import Image, ImageStat
 from enum import Enum
 from dataclasses import dataclass, asdict
 from abc import ABC, abstractmethod
+from llm_interface import get_llm_manager
 
-# å¯¼å…¥åŸæœ‰çš„åˆ†æåŠŸèƒ½
-from dataset_analysis import RealImageAnalysisAgent, DisasterType, DisasterLevel, DisasterAnalysisResult
+# ¶¨ÒåÔÖº¦ÀàĞÍºÍ·ÖÎö½á¹ûÀà
+from enum import Enum
+from dataclasses import dataclass
+from PIL import Image, ImageStat
+import numpy as np
+from collections import defaultdict, Counter
+
+class DisasterType(Enum):
+    """Disaster type enumeration"""
+    EARTHQUAKE = "earthquake"
+    FLOOD = "flood"
+    FIRE = "fire"
+    LANDSLIDE = "landslide"
+    TYPHOON = "typhoon"
+    DROUGHT = "drought"
+    UNKNOWN = "unknown"
+    NORMAL = "normal"
+
+class DisasterLevel(Enum):
+    """Disaster level enumeration"""
+    LEVEL_1 = 1
+    LEVEL_2 = 2
+    LEVEL_3 = 3
+    LEVEL_4 = 4
+    LEVEL_5 = 5
+
+@dataclass
+class DisasterAnalysisResult:
+    """Disaster analysis result data class"""
+    disaster_probability: float
+    is_affected: bool
+    warning_level: str
+    data_credibility: float
+    confidence_level: float
+    evidence_sources: List[str]
+    disaster_type: DisasterType
+    disaster_level: DisasterLevel
+    severity_description: str
+    location: str
+    terrain_type: str
+    affected_area_km2: float
+    road_damage_status: str
+    analysis_timestamp: str
+    image_features: Dict[str, Any]
+
+class RealImageAnalysisAgent:
+    """Real image analysis agent based on image features"""
+    
+    def __init__(self):
+        self.agent_id = "RealImageAnalyzer"
+        print(f"[{self.agent_id}] Initializing real image analysis agent")
+        self.llm_manager = get_llm_manager()
+    
+    def analyze_image_colors(self, image) -> Dict[str, Any]:
+        """Analyze image color features"""
+        if image.mode != 'RGB':
+            image = image.convert('RGB')
+        
+        stat = ImageStat.Stat(image)
+        r_mean, g_mean, b_mean = stat.mean
+        
+        features = {
+            'red_intensity': r_mean / 255.0,
+            'green_intensity': g_mean / 255.0,
+            'blue_intensity': b_mean / 255.0,
+            'brightness': (r_mean + g_mean + b_mean) / (3 * 255.0),
+            'red_dominance': r_mean / (r_mean + g_mean + b_mean + 1e-6),
+            'green_dominance': g_mean / (r_mean + g_mean + b_mean + 1e-6),
+            'blue_dominance': b_mean / (r_mean + g_mean + b_mean + 1e-6)
+        }
+        
+        return features
+    
+    def analyze_image_texture(self, image) -> Dict[str, Any]:
+        """Analyze image texture features"""
+        gray_image = image.convert('L')
+        img_array = np.array(gray_image)
+        
+        texture_std = np.std(img_array)
+        grad_x = np.abs(np.diff(img_array, axis=1))
+        grad_y = np.abs(np.diff(img_array, axis=0))
+        edge_intensity = np.mean(grad_x) + np.mean(grad_y)
+        
+        kernel_size = 5
+        local_vars = []
+        h, w = img_array.shape
+        for i in range(0, h-kernel_size, kernel_size):
+            for j in range(0, w-kernel_size, kernel_size):
+                patch = img_array[i:i+kernel_size, j:j+kernel_size]
+                local_vars.append(np.var(patch))
+        
+        local_variance = np.mean(local_vars) if local_vars else 0
+        
+        features = {
+            'texture_complexity': texture_std / 1000.0,
+            'edge_intensity': edge_intensity,
+            'local_variance': local_variance,
+            'smoothness': 1.0 / (1.0 + texture_std / 1000.0)
+        }
+        
+        return features
+    
+    def detect_disaster_from_features(self, color_features: Dict[str, Any], texture_features: Dict[str, Any]) -> Tuple[DisasterType, float, List[str]]:
+        """Detect disaster type based on image features"""
+        evidence = {'color_analysis': color_features, 'texture_analysis': texture_features, 'detection_rules': []}
+        scores = {}
+        
+        # »ğÔÖ¼ì²âÂß¼­
+        if color_features['red_dominance'] > 0.4 and color_features['brightness'] > 0.3:
+            scores[DisasterType.FIRE] = scores.get(DisasterType.FIRE, 0.0) + 0.4
+            evidence['detection_rules'].append("High red dominance and brightness detected")
+        
+        if color_features['red_dominance'] > 0.35 and color_features['green_dominance'] > 0.25:
+            scores[DisasterType.FIRE] = scores.get(DisasterType.FIRE, 0.0) + 0.3
+            evidence['detection_rules'].append("Balanced red and green indicates fire/smoke")
+        
+        if texture_features['texture_complexity'] > 0.6:
+            scores[DisasterType.FIRE] = scores.get(DisasterType.FIRE, 0.0) + 0.25
+            evidence['detection_rules'].append("Complex texture patterns suggest smoke/flames")
+        
+        # ºéË®¼ì²âÂß¼­
+        if color_features['blue_dominance'] > 0.4:
+            scores[DisasterType.FLOOD] = scores.get(DisasterType.FLOOD, 0.0) + 0.5
+            evidence['detection_rules'].append("High blue dominance indicates water presence")
+        
+        if texture_features['smoothness'] > 0.7:
+            scores[DisasterType.FLOOD] = scores.get(DisasterType.FLOOD, 0.0) + 0.3
+            evidence['detection_rules'].append("Very smooth texture suggests water surface")
+        
+        # µØÕğ¼ì²âÂß¼­
+        if texture_features['edge_intensity'] > 50.0:
+            scores[DisasterType.EARTHQUAKE] = scores.get(DisasterType.EARTHQUAKE, 0.0) + 0.4
+            evidence['detection_rules'].append("Extremely high edge intensity suggests structural damage")
+        
+        # »¬ÆÂ¼ì²âÂß¼­
+        if color_features['red_dominance'] > 0.3 and color_features['green_dominance'] < 0.25:
+            scores[DisasterType.LANDSLIDE] = scores.get(DisasterType.LANDSLIDE, 0.0) + 0.35
+            evidence['detection_rules'].append("Brown/earth tones detected")
+        
+        # Õı³£³¡¾°¼ì²â
+        if color_features['green_dominance'] > 0.4 and color_features['brightness'] > 0.4:
+            scores[DisasterType.NORMAL] = scores.get(DisasterType.NORMAL, 0.0) + 0.6
+            evidence['detection_rules'].append("High green dominance suggests vegetation")
+        
+        if not scores:
+            return DisasterType.UNKNOWN, 0.0, evidence
+        
+        selected_type = max(scores.keys(), key=lambda k: scores[k])
+        confidence_score = scores[selected_type]
+        
+        return selected_type, confidence_score, evidence
+    
+    def calculate_affected_area(self, disaster_type: DisasterType, confidence: float, color_features: Dict[str, Any], texture_features: Dict[str, Any]) -> float:
+        """Calculate affected area"""
+        base_area = 50.0  # Base area km?
+        
+        # Adjust based on disaster type
+        type_multipliers = {
+            DisasterType.FIRE: 1.5,
+            DisasterType.FLOOD: 2.0,
+            DisasterType.EARTHQUAKE: 1.2,
+            DisasterType.LANDSLIDE: 0.8,
+            DisasterType.NORMAL: 0.1
+        }
+        
+        area = base_area * type_multipliers.get(disaster_type, 1.0)
+        area *= confidence  # Confidence adjustment
+        
+        return max(area, 0.1)
+    
+    def _generate_severity_description(self, result: Dict[str, Any]) -> str:
+        """Generate disaster severity description using LLM"""
+        try:
+            prompt = f"""Based on the following image analysis results, generate a concise disaster severity description:
+            Disaster type: {result['disaster_type']}
+            Disaster probability: {result['disaster_probability']:.2f}
+            Confidence level: {result['confidence_level']:.2f}
+            Affected area: {result['affected_area_km2']:.1f} km?
+            
+            Please describe the disaster severity and main characteristics in 1-2 sentences."""
+            
+            response = self.llm_manager.get_response(prompt)
+            return response.strip() if response else "Disaster analysis result based on image features"
+        except Exception as e:
+            return f"Disaster severity analysis - {result['disaster_type']} (confidence: {result['confidence_level']:.2f})"
+    
+    def analyze_disaster_from_image(self, image_path: str) -> DisasterAnalysisResult:
+        """Analyze disaster situation from image"""
+        try:
+            image = Image.open(image_path)
+            
+            # Extract features
+            color_features = self.analyze_image_colors(image)
+            texture_features = self.analyze_image_texture(image)
+            
+            # Detect disaster type
+            disaster_type, confidence_score, evidence = self.detect_disaster_from_features(
+                color_features, texture_features
+            )
+            
+            # Calculate affected area
+            affected_area = self.calculate_affected_area(
+                disaster_type, confidence_score, color_features, texture_features
+            )
+            
+            # Determine disaster level and warning level
+            if confidence_score >= 0.8:
+                disaster_level = DisasterLevel.LEVEL_5
+                warning_level = "critical"
+            elif confidence_score >= 0.6:
+                disaster_level = DisasterLevel.LEVEL_4
+                warning_level = "high"
+            elif confidence_score >= 0.4:
+                disaster_level = DisasterLevel.LEVEL_3
+                warning_level = "medium"
+            elif confidence_score >= 0.2:
+                disaster_level = DisasterLevel.LEVEL_2
+                warning_level = "low"
+            else:
+                disaster_level = DisasterLevel.LEVEL_1
+                warning_level = "minimal"
+            
+            # Calculate other metrics
+            data_credibility = min(0.9, 0.5 + confidence_score * 0.4)
+            confidence_level = confidence_score
+            evidence_sources = ["computer_vision_analysis", "color_pattern_detection", "texture_analysis"]
+            
+            # Build result dictionary for description generation
+            result_dict = {
+                'disaster_type': disaster_type.value,
+                'disaster_probability': confidence_score,
+                'confidence_level': confidence_level,
+                'affected_area_km2': affected_area
+            }
+            
+            # Generate severity description
+            severity_description = self._generate_severity_description(result_dict)
+            
+            # Determine road damage status
+            road_damage_status = "damaged" if disaster_type in [DisasterType.EARTHQUAKE, DisasterType.LANDSLIDE] and confidence_score > 0.5 else "unknown"
+            
+            return DisasterAnalysisResult(
+                disaster_probability=confidence_score,
+                is_affected=confidence_score > 0.3,
+                warning_level=warning_level,
+                data_credibility=data_credibility,
+                confidence_level=confidence_level,
+                evidence_sources=evidence_sources,
+                disaster_type=disaster_type,
+                disaster_level=disaster_level,
+                severity_description=severity_description,
+                location=image_path,
+                terrain_type="unknown",
+                affected_area_km2=affected_area,
+                road_damage_status=road_damage_status,
+                analysis_timestamp=datetime.now().isoformat(),
+                image_features=evidence
+            )
+            
+        except Exception as e:
+            # Return error result
+            return DisasterAnalysisResult(
+                disaster_probability=0.0,
+                is_affected=False,
+                warning_level="error",
+                data_credibility=0.0,
+                confidence_level=0.0,
+                evidence_sources=["error_analysis"],
+                disaster_type=DisasterType.UNKNOWN,
+                disaster_level=DisasterLevel.LEVEL_1,
+                severity_description=f"Analysis failed: {str(e)}",
+                location=image_path,
+                terrain_type="unknown",
+                affected_area_km2=0.0,
+                road_damage_status="unknown",
+                analysis_timestamp=datetime.now().isoformat(),
+                image_features={}
+            )
 
 class MessageType(Enum):
-    """æ¶ˆæ¯ç±»å‹"""
+    """Message types"""
     ANALYSIS_REQUEST = "analysis_request"
     ANALYSIS_RESULT = "analysis_result"
     BATCH_ANALYSIS_REQUEST = "batch_analysis_request"
@@ -31,7 +306,7 @@ class MessageType(Enum):
 
 @dataclass
 class AgentMessage:
-    """æ™ºèƒ½ä½“æ¶ˆæ¯"""
+    """Agent message"""
     sender_id: str
     receiver_id: str
     message_type: MessageType
@@ -45,7 +320,7 @@ class AgentMessage:
             self.message_id = f"{self.sender_id}_{int(time.time() * 1000)}"
 
 class BaseAgent(ABC):
-    """æ™ºèƒ½ä½“åŸºç±»"""
+    """Base agent class"""
     
     def __init__(self, agent_id: str, agent_type: str):
         self.agent_id = agent_id
@@ -56,12 +331,12 @@ class BaseAgent(ABC):
         
     @abstractmethod
     def process_message(self, message: AgentMessage) -> Optional[AgentMessage]:
-        """å¤„ç†æ¶ˆæ¯"""
+        """Process message"""
         pass
     
     def send_message(self, receiver_id: str, message_type: MessageType, 
                     content: Dict[str, Any], priority: int = 1) -> AgentMessage:
-        """å‘é€æ¶ˆæ¯"""
+        """Send message"""
         message = AgentMessage(
             sender_id=self.agent_id,
             receiver_id=receiver_id,
@@ -74,7 +349,7 @@ class BaseAgent(ABC):
         return message
     
     def get_status(self) -> Dict[str, Any]:
-        """è·å–çŠ¶æ€"""
+        """Get status"""
         return {
             "agent_id": self.agent_id,
             "agent_type": self.agent_type,
@@ -84,7 +359,7 @@ class BaseAgent(ABC):
         }
 
 class DataAnalysisAgent(BaseAgent):
-    """æ•°æ®åˆ†ææ™ºèƒ½ä½“"""
+    """Data analysis agent with enhanced computer vision capabilities"""
     
     def __init__(self, agent_id: str = "data_analysis_agent_001"):
         super().__init__(agent_id, "data_analysis")
@@ -93,18 +368,25 @@ class DataAnalysisAgent(BaseAgent):
             "single_image_analysis",
             "batch_image_analysis",
             "disaster_detection",
-            "feature_extraction"
+            "feature_extraction",
+            "color_analysis",
+            "texture_analysis",
+            "severity_assessment",
+            "area_calculation",
+            "multi_modal_analysis"
         ]
         self.analysis_history = []
         self.performance_metrics = {
             "total_analyses": 0,
             "successful_analyses": 0,
             "average_processing_time": 0.0,
-            "error_count": 0
+            "error_count": 0,
+            "feature_extraction_count": 0,
+            "cv_analysis_count": 0
         }
         
     def process_message(self, message: AgentMessage) -> Optional[AgentMessage]:
-        """å¤„ç†æ¶ˆæ¯"""
+        """Process message"""
         try:
             if message.message_type == MessageType.ANALYSIS_REQUEST:
                 return self._handle_single_analysis(message)
@@ -119,7 +401,7 @@ class DataAnalysisAgent(BaseAgent):
             return self._create_error_response(message, str(e))
     
     def _handle_single_analysis(self, message: AgentMessage) -> AgentMessage:
-        """å¤„ç†å•å¼ å›¾ç‰‡åˆ†æè¯·æ±‚"""
+        """Handle single image analysis request"""
         start_time = time.time()
         
         try:
@@ -130,10 +412,10 @@ class DataAnalysisAgent(BaseAgent):
             if not image_path or not os.path.exists(image_path):
                 return self._create_error_response(message, "Invalid or missing image path")
             
-            # æ‰§è¡Œåˆ†æ
+            # Ö´ĞĞ·ÖÎö
             analysis_result = self.analysis_engine.analyze_disaster_from_image(image_path)
             
-            # è®°å½•åˆ†æå†å²
+            # ¼ÇÂ¼·ÖÎöÀúÊ·
             analysis_record = {
                 "timestamp": datetime.now().isoformat(),
                 "image_path": image_path,
@@ -143,10 +425,10 @@ class DataAnalysisAgent(BaseAgent):
             }
             self.analysis_history.append(analysis_record)
             
-            # æ›´æ–°æ€§èƒ½æŒ‡æ ‡
-            self._update_performance_metrics(time.time() - start_time, True)
+            # ¸üĞÂĞÔÄÜÖ¸±ê
+            self._update_performance_metrics(time.time() - start_time, True, True)
             
-            # æ„å»ºå“åº”
+            # ¹¹½¨ÏìÓ¦
             response_content = {
                 "status": "success",
                 "request_id": request_id,
@@ -163,11 +445,11 @@ class DataAnalysisAgent(BaseAgent):
             )
             
         except Exception as e:
-            self._update_performance_metrics(time.time() - start_time, False)
+            self._update_performance_metrics(time.time() - start_time, False, False)
             return self._create_error_response(message, str(e))
     
     def _handle_batch_analysis(self, message: AgentMessage) -> AgentMessage:
-        """å¤„ç†æ‰¹é‡åˆ†æè¯·æ±‚"""
+        """Handle batch analysis request"""
         start_time = time.time()
         
         try:
@@ -195,13 +477,13 @@ class DataAnalysisAgent(BaseAgent):
                         batch_results.append(result_record)
                         successful_count += 1
                         
-                        # è®°å½•åˆ°å†å²
+                        # ¼ÇÂ¼µ½ÀúÊ·
                         analysis_record = {
                             "timestamp": datetime.now().isoformat(),
                             "image_path": image_path,
                             "request_id": f"{request_id}_{i}",
                             "result": asdict(analysis_result),
-                            "processing_time": 0  # æ‰¹é‡å¤„ç†æ—¶å•ä¸ªæ—¶é—´ä¸è®¡ç®—
+                            "processing_time": 0  # ÅúÁ¿´¦ÀíÊ±µ¥¸öÊ±¼ä²»¼ÆËã
                         }
                         self.analysis_history.append(analysis_record)
                     else:
@@ -220,9 +502,9 @@ class DataAnalysisAgent(BaseAgent):
                     })
             
             total_time = time.time() - start_time
-            self._update_performance_metrics(total_time, successful_count > 0)
+            self._update_performance_metrics(total_time, successful_count > 0, True)
             
-            # æ„å»ºå“åº”
+            # ¹¹½¨ÏìÓ¦
             response_content = {
                 "status": "success",
                 "request_id": request_id,
@@ -242,11 +524,11 @@ class DataAnalysisAgent(BaseAgent):
             )
             
         except Exception as e:
-            self._update_performance_metrics(time.time() - start_time, False)
+            self._update_performance_metrics(time.time() - start_time, False, False)
             return self._create_error_response(message, str(e))
     
     def _handle_status_request(self, message: AgentMessage) -> AgentMessage:
-        """å¤„ç†çŠ¶æ€è¯·æ±‚"""
+        """Handle status request"""
         status_info = self.get_status()
         status_info.update({
             "performance_metrics": self.performance_metrics,
@@ -262,8 +544,8 @@ class DataAnalysisAgent(BaseAgent):
         )
     
     def _result_to_dict(self, result: DisasterAnalysisResult) -> Dict[str, Any]:
-        """å°†DisasterAnalysisResultè½¬æ¢ä¸ºå­—å…¸"""
-        return {
+        """Convert DisasterAnalysisResult to dictionary with enhanced feature data"""
+        base_dict = {
             "disaster_probability": result.disaster_probability,
             "is_affected": result.is_affected,
             "warning_level": result.warning_level,
@@ -280,9 +562,40 @@ class DataAnalysisAgent(BaseAgent):
             "analysis_timestamp": result.analysis_timestamp,
             "image_features": result.image_features
         }
+        
+        # Ìí¼ÓÔöÇ¿µÄ¼ÆËã»úÊÓ¾õ·ÖÎöÊı¾İ
+        if hasattr(result, 'image_features') and result.image_features:
+            features = result.image_features
+            
+            # ÌáÈ¡ÑÕÉ«·ÖÎöÊı¾İ
+            if 'color_analysis' in features:
+                base_dict['detailed_color_analysis'] = features['color_analysis']
+            
+            # ÌáÈ¡ÎÆÀí·ÖÎöÊı¾İ
+            if 'texture_analysis' in features:
+                base_dict['detailed_texture_analysis'] = features['texture_analysis']
+            
+            # ÌáÈ¡¼ì²â¹æÔòºÍÖ¤¾İ
+            if 'detection_rules' in features:
+                base_dict['detection_evidence'] = features['detection_rules']
+            
+            # ÌáÈ¡ÔÖº¦µÃ·Ö·Ö²¼
+            if 'disaster_scores' in features:
+                base_dict['disaster_type_scores'] = features['disaster_scores']
+        
+        # Ìí¼Ó·ÖÎö·½·¨±êÊ¶
+        base_dict['analysis_methods'] = [
+            'computer_vision_features',
+            'color_pattern_analysis', 
+            'texture_pattern_analysis',
+            'disaster_type_classification',
+            'severity_assessment'
+        ]
+        
+        return base_dict
     
     def _create_error_response(self, original_message: AgentMessage, error_msg: str) -> AgentMessage:
-        """åˆ›å»ºé”™è¯¯å“åº”"""
+        """Create error response"""
         return self.send_message(
             original_message.sender_id,
             MessageType.ERROR,
@@ -295,23 +608,34 @@ class DataAnalysisAgent(BaseAgent):
             priority=3
         )
     
-    def _update_performance_metrics(self, processing_time: float, success: bool):
-        """æ›´æ–°æ€§èƒ½æŒ‡æ ‡"""
+    def _update_performance_metrics(self, processing_time: float, success: bool, has_cv_analysis: bool = True):
+        """Update performance metrics with enhanced CV tracking"""
         self.performance_metrics["total_analyses"] += 1
         if success:
             self.performance_metrics["successful_analyses"] += 1
         
-        # æ›´æ–°å¹³å‡å¤„ç†æ—¶é—´
+        # ¸üĞÂ¼ÆËã»úÊÓ¾õ·ÖÎö¼ÆÊı
+        if has_cv_analysis:
+            self.performance_metrics["cv_analysis_count"] += 1
+            self.performance_metrics["feature_extraction_count"] += 1
+        
+        # ¸üĞÂÆ½¾ù´¦ÀíÊ±¼ä
         total_time = (self.performance_metrics["average_processing_time"] * 
                      (self.performance_metrics["total_analyses"] - 1) + processing_time)
         self.performance_metrics["average_processing_time"] = total_time / self.performance_metrics["total_analyses"]
+        
+        # ¼ÆËã³É¹¦ÂÊ
+        self.performance_metrics["success_rate"] = (
+            self.performance_metrics["successful_analyses"] / 
+            self.performance_metrics["total_analyses"]
+        ) if self.performance_metrics["total_analyses"] > 0 else 0.0
     
     def get_analysis_statistics(self) -> Dict[str, Any]:
-        """è·å–åˆ†æç»Ÿè®¡ä¿¡æ¯"""
+        """Get analysis statistics"""
         if not self.analysis_history:
             return {"total_analyses": 0}
         
-        # ç»Ÿè®¡ç¾å®³ç±»å‹åˆ†å¸ƒ
+        # Í³¼ÆÔÖº¦ÀàĞÍ·Ö²¼
         disaster_types = {}
         high_risk_count = 0
         total_affected_area = 0
@@ -335,7 +659,7 @@ class DataAnalysisAgent(BaseAgent):
         }
     
     def analyze_folder(self, folder_path: str, requester_id: str) -> AgentMessage:
-        """åˆ†ææ–‡ä»¶å¤¹ä¸­çš„æ‰€æœ‰å›¾ç‰‡"""
+        """Analyze all images in folder"""
         if not os.path.exists(folder_path):
             return self._create_error_response(
                 AgentMessage(requester_id, self.agent_id, MessageType.BATCH_ANALYSIS_REQUEST, {}, 
@@ -343,7 +667,7 @@ class DataAnalysisAgent(BaseAgent):
                 "Folder not found"
             )
         
-        # è·å–æ–‡ä»¶å¤¹ä¸­çš„æ‰€æœ‰å›¾ç‰‡
+        # »ñÈ¡ÎÄ¼ş¼ĞÖĞµÄËùÓĞÍ¼Æ¬
         image_extensions = {'.png', '.jpg', '.jpeg', '.bmp', '.tiff'}
         image_paths = []
         
@@ -358,7 +682,7 @@ class DataAnalysisAgent(BaseAgent):
                 "No images found in folder"
             )
         
-        # åˆ›å»ºæ‰¹é‡åˆ†æè¯·æ±‚
+        # ´´½¨ÅúÁ¿·ÖÎöÇëÇó
         batch_request = AgentMessage(
             sender_id=requester_id,
             receiver_id=self.agent_id,
@@ -372,48 +696,102 @@ class DataAnalysisAgent(BaseAgent):
         )
         
         return self.process_message(batch_request)
+    
+    def analyze_image_features(self, image_path: str) -> Dict[str, Any]:
+        """Extract detailed image features using computer vision"""
+        try:
+            from PIL import Image
+            
+            with Image.open(image_path) as img:
+                # »ñÈ¡ÑÕÉ«ÌØÕ÷
+                color_features = self.analysis_engine.analyze_image_colors(img)
+                
+                # »ñÈ¡ÎÆÀíÌØÕ÷
+                texture_features = self.analysis_engine.analyze_image_texture(img)
+                
+                # ¼ì²âÔÖº¦ÀàĞÍºÍÖÃĞÅ¶È
+                disaster_type, confidence, evidence = self.analysis_engine.detect_disaster_from_features(
+                    color_features, texture_features
+                )
+                
+                # ¸üĞÂĞÔÄÜÖ¸±ê
+                self.performance_metrics["feature_extraction_count"] += 1
+                self.performance_metrics["cv_analysis_count"] += 1
+                
+                return {
+                    "image_path": image_path,
+                    "color_features": color_features,
+                    "texture_features": texture_features,
+                    "disaster_detection": {
+                        "type": disaster_type.value,
+                        "confidence": confidence,
+                        "evidence": evidence
+                    },
+                    "analysis_timestamp": datetime.now().isoformat()
+                }
+                
+        except Exception as e:
+            self.performance_metrics["error_count"] += 1
+            return {
+                "image_path": image_path,
+                "error": str(e),
+                "analysis_timestamp": datetime.now().isoformat()
+            }
+    
+    def compare_analysis_methods(self, image_path: str) -> Dict[str, Any]:
+        """Compare different analysis methods for the same image"""
+        try:
+            # ÍêÕûµÄÔÖº¦·ÖÎö
+            full_analysis = self.analysis_engine.analyze_disaster_from_image(image_path)
+            
+            # ½öÌØÕ÷ÌáÈ¡
+            feature_analysis = self.analyze_image_features(image_path)
+            
+            return {
+                "image_path": image_path,
+                "full_disaster_analysis": self._result_to_dict(full_analysis),
+                "feature_only_analysis": feature_analysis,
+                "comparison_timestamp": datetime.now().isoformat(),
+                "methods_compared": ["full_disaster_analysis", "computer_vision_features"]
+            }
+            
+        except Exception as e:
+            return {
+                "image_path": image_path,
+                "error": str(e),
+                "comparison_timestamp": datetime.now().isoformat()
+            }
+    
+    def get_enhanced_statistics(self) -> Dict[str, Any]:
+        """Get enhanced statistics including computer vision metrics"""
+        base_stats = self.get_analysis_statistics()
+        
+        # Ìí¼Ó¼ÆËã»úÊÓ¾õÏà¹ØÍ³¼Æ
+        cv_stats = {
+            "computer_vision_analyses": self.performance_metrics.get("cv_analysis_count", 0),
+            "feature_extractions": self.performance_metrics.get("feature_extraction_count", 0),
+            "success_rate": (
+                self.performance_metrics["successful_analyses"] / 
+                max(self.performance_metrics["total_analyses"], 1)
+            ) * 100,
+            "error_rate": (
+                self.performance_metrics["error_count"] / 
+                max(self.performance_metrics["total_analyses"], 1)
+            ) * 100
+        }
+        
+        base_stats.update(cv_stats)
+        return base_stats
 
 if __name__ == "__main__":
-    # æµ‹è¯•æ•°æ®åˆ†ææ™ºèƒ½ä½“
-    print("=== æ•°æ®åˆ†ææ™ºèƒ½ä½“æµ‹è¯• ===")
+    # Test data analysis agent
+    print("=== Enhanced Data Analysis Agent Test ===")
     
     agent = DataAnalysisAgent()
+    print(f"Agent initialized: {agent.agent_id}")
+    print(f"Capabilities: {agent.capabilities}")
     
-    # æµ‹è¯•å•å¼ å›¾ç‰‡åˆ†æ
-    test_image = "C:\\Users\\asder\\Desktop\\CQ-05\\æ•°æ®é›†\\1\\1_19_18.png"
-    
-    if os.path.exists(test_image):
-        print("\næµ‹è¯•å•å¼ å›¾ç‰‡åˆ†æ...")
-        
-        request = AgentMessage(
-            sender_id="test_client",
-            receiver_id=agent.agent_id,
-            message_type=MessageType.ANALYSIS_REQUEST,
-            content={
-                "image_path": test_image,
-                "request_id": "test_001"
-            },
-            timestamp=datetime.now().isoformat()
-        )
-        
-        response = agent.process_message(request)
-        if response:
-            print(f"åˆ†æç»“æœ: {response.content['status']}")
-            if response.content['status'] == 'success':
-                result = response.content['analysis_result']
-                print(f"ç¾å®³ç±»å‹: {result['disaster_type']}")
-                print(f"æ¦‚ç‡: {result['disaster_probability']:.2f}")
-                print(f"å½±å“é¢ç§¯: {result['affected_area_km2']:.1f} kmÂ²")
-    
-    # æµ‹è¯•æ–‡ä»¶å¤¹åˆ†æ
-    test_folder = "C:\\Users\\asder\\Desktop\\CQ-05\\æ•°æ®é›†\\1"
-    if os.path.exists(test_folder):
-        print("\næµ‹è¯•æ–‡ä»¶å¤¹åˆ†æ...")
-        folder_response = agent.analyze_folder(test_folder, "test_client")
-        if folder_response and folder_response.content['status'] == 'success':
-            print(f"æ–‡ä»¶å¤¹åˆ†æå®Œæˆ: {folder_response.content['successful_analyses']} å¼ å›¾ç‰‡")
-    
-    # æ˜¾ç¤ºç»Ÿè®¡ä¿¡æ¯
-    print("\n=== åˆ†æç»Ÿè®¡ ===")
-    stats = agent.get_analysis_statistics()
+    # Display statistics
+    print("\n=== Enhanced Analysis Statistics ===")
+    stats = agent.get_enhanced_statistics()
     print(json.dumps(stats, indent=2, ensure_ascii=False))

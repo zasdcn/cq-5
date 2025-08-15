@@ -225,50 +225,7 @@ class MockLLMProvider(BaseLLMProvider):
         """生成模拟摘要"""
         return "这是基于提供信息生成的智能摘要，涵盖了关键要点和主要结论。"
 
-class APILLMProvider(BaseLLMProvider):
-    """API LLM提供者，连接实际的LLM服务"""
-    
-    def __init__(self, api_endpoint: str, api_key: str, model_name: str = "gpt-3.5-turbo"):
-        self.api_endpoint = api_endpoint
-        self.api_key = api_key
-        self.model_name = model_name
-        self.call_count = 0
-    
-    def generate_text(self, request: LLMRequest) -> LLMResponse:
-        """通过API生成文本"""
-        start_time = time.time()
-        self.call_count += 1
-        
-        try:
-            # 构建API请求
-            prompt = self._build_prompt(request)
-            
-            # 这里应该调用实际的API
-            # 目前返回模拟响应
-            mock_provider = MockLLMProvider()
-            return mock_provider.generate_text(request)
-            
-        except Exception as e:
-            return LLMResponse(
-                success=False,
-                content="",
-                usage={"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
-                processing_time=time.time() - start_time,
-                error_message=str(e)
-            )
-    
-    def _build_prompt(self, request: LLMRequest) -> str:
-        """构建提示词"""
-        context_str = json.dumps(request.context, ensure_ascii=False, indent=2)
-        
-        prompt = f"""{request.prompt_template}
-        
-上下文信息：
-{context_str}
-        
-请根据上述信息生成相应的{request.task_type}内容。"""
-        
-        return prompt
+
 
 class LLMManager:
     """LLM管理器，统一管理LLM调用"""

@@ -1,0 +1,37 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Workflow results
+workflow_result_*.json
+
+# Old analysis results
+·ÖÎö½á¹û/
+
+# Risk assessment results (keep only latest)
+risk_assessment_results/*.json
+!risk_assessment_results/risk_assessment_20250815_192123.json
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.temp
