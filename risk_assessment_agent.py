@@ -13,6 +13,7 @@ from typing import List, Dict, Any, Optional, Tuple
 import numpy as np
 from enum import Enum
 from dataclasses import dataclass, asdict
+from llm_interface import get_llm_manager
 
 class RiskLevel(Enum):
     """Risk level enumeration"""
@@ -115,7 +116,6 @@ class RiskAssessmentAgent:
     def process_message(self, message) -> 'AgentMessage':
         """Process incoming message and perform risk assessment"""
         from data_analysis_agent import AgentMessage, MessageType
-        from llm_interface import get_llm_manager
         
         start_time = time.time()
         
@@ -375,7 +375,7 @@ class RiskAssessmentAgent:
     
     def _generate_recommendations(self, risk_level: RiskLevel, dominant_disaster: str, 
                                 impact_assessment: Dict[str, Any]) -> List[str]:
-        """使用LLM生成风险缓解建议"""
+        """Generate risk mitigation recommendations using LLM"""
         try:
             context = {
                 "risk_level": risk_level.value,
@@ -390,15 +390,15 @@ class RiskAssessmentAgent:
             llm_manager = get_llm_manager()
             recommendations = llm_manager.generate_recommendations(context)
             
-            return recommendations if recommendations else ["建议根据风险等级采取相应的缓解措施。"]
+            return recommendations if recommendations else ["Recommend taking appropriate mitigation measures based on risk level."]
             
         except Exception as e:
-            print(f"LLM建议生成失败: {e}")
-            # 降级到简单建议
-            return [f"针对{dominant_disaster}灾害的{risk_level.value}风险等级，建议采取相应的预防和应对措施。"]
+            print(f"LLM recommendation generation failed: {e}")
+            # Fallback to simple recommendations
+            return [f"For {dominant_disaster} disaster with {risk_level.value} risk level, recommend taking appropriate prevention and response measures."]
     
     def _generate_emergency_actions(self, risk_level: RiskLevel, dominant_disaster: str) -> List[str]:
-        """使用LLM生成紧急行动"""
+        """Generate emergency actions using LLM"""
         try:
             context = {
                 "risk_level": risk_level.value,
@@ -409,30 +409,30 @@ class RiskAssessmentAgent:
             llm_manager = get_llm_manager()
             actions = llm_manager.generate_emergency_actions(context)
             
-            return actions if actions else ["立即启动应急响应程序。"]
+            return actions if actions else ["Immediately activate emergency response procedures."]
             
         except Exception as e:
-            print(f"LLM紧急行动生成失败: {e}")
-            return [f"针对{dominant_disaster}灾害启动{risk_level.value}级别应急响应。"]
+            print(f"LLM emergency action generation failed: {e}")
+            return [f"Activate {risk_level.value} level emergency response for {dominant_disaster} disaster."]
     
     def _generate_monitoring_priorities(self, dominant_disaster: str, hotspot_areas: List[Dict]) -> List[str]:
-        """使用LLM生成监控优先级"""
+        """Generate monitoring priorities using LLM"""
         try:
             context = {
                 "disaster_type": dominant_disaster,
                 "hotspot_count": len(hotspot_areas),
-                "hotspot_details": hotspot_areas[:3] if hotspot_areas else [],  # 只传递前3个热点区域
+                "hotspot_details": hotspot_areas[:3] if hotspot_areas else [],  # ֻ����ǰ3���ȵ�����
                 "monitoring_focus": "disaster_indicators"
             }
             
             llm_manager = get_llm_manager()
             priorities = llm_manager.generate_monitoring_priorities(context)
             
-            return priorities if priorities else [f"持续监控{dominant_disaster}相关指标。"]
+            return priorities if priorities else [f"Continuously monitor {dominant_disaster} related indicators."]
             
         except Exception as e:
-            print(f"LLM监控优先级生成失败: {e}")
-            return [f"重点监控{dominant_disaster}灾害发展态势。"]
+            print(f"LLM monitoring priority generation failed: {e}")
+            return [f"Focus on monitoring {dominant_disaster} disaster development trends."]
     
     def _identify_risks(self, disaster_distribution: Dict, dominant_disaster: str) -> Tuple[List[str], List[str]]:
         """Identify primary and secondary risks"""
